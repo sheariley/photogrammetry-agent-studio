@@ -115,3 +115,12 @@ def test_cad_export(tmp_path):
     studio.build_cad(p)
     assert trimesh.load(p.output / "part.stl").volume == pytest.approx(6000)
     assert (p.output / "part.step").exists() and (p.output / "part.3mf").exists()
+
+
+def test_excluded_photos_are_skipped(tmp_path):
+    images = tmp_path / "a" / "images"
+    images.mkdir(parents=True)
+    for name in ("1.jpg", "2.jpg"):
+        (images / name).touch()
+    (tmp_path / "a" / "project.json").write_text(json.dumps({"exclude_photos": ["2.jpg"]}))
+    assert [f.name for f in studio.Project("a", root=tmp_path).photos()] == ["1.jpg"]

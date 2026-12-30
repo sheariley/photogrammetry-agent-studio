@@ -33,6 +33,8 @@ DEFAULTS = {
     "table_margin": 0.004,
     # Triangle budget for the faceted STEP of a scan.
     "step_faces": 1500,
+    # Photos in images/ that sfm skips, such as detail shots of another setup.
+    "exclude_photos": [],
     # For "fit": {photo: [[x, y], ...]} pixels of the object's corners, and the
     # height in mm below which cloud points are ignored (null: just above the table).
     "marked_corners": {},
@@ -59,7 +61,8 @@ class Project:
         self.cfg = {**DEFAULTS, **overrides}
 
     def photos(self):
-        return sorted(p for p in self.images.iterdir() if p.suffix.lower() in IMAGE_EXTS)
+        return sorted(p for p in self.images.iterdir() if p.suffix.lower() in IMAGE_EXTS
+                      and p.name not in self.cfg["exclude_photos"])
 
 
 def colmap(command, **options):

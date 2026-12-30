@@ -46,6 +46,12 @@ def stack(sections, apex_z=None):
     return faces
 
 
+def raise_face(face, peak):
+    """Replace a face by triangles meeting at a peak in front of it."""
+    peak = np.asarray(peak, float)
+    return [np.array([face[i], face[(i + 1) % len(face)], peak]) for i in range(len(face))]
+
+
 def solid(faces):
     """CadQuery solid from a closed set of faces."""
     import cadquery as cq

@@ -56,6 +56,12 @@ def test_stack_builds_expected_solid():
     assert pyramid.isValid() and pyramid.Volume() == pytest.approx(1000)
 
 
+def test_raise_face_adds_pyramid():
+    box = shapes.stack([(0, shapes.rectangle(10, 10)), (10, shapes.rectangle(10, 10))])
+    s = shapes.solid(box[:-1] + shapes.raise_face(box[-1], [0, 0, 13]))
+    assert s.isValid() and len(s.Faces()) == 9 and s.Volume() == pytest.approx(1100)
+
+
 def test_cut_corner_square_dimensions():
     corners = shapes.cut_corner_square(76.5, 90.6)
     assert np.ptp(corners[:, 0]) == pytest.approx(76.5)
