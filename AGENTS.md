@@ -72,7 +72,9 @@ Photogrammetry has no inherent units. Without `scale_references`, scan output is
   ]}]}
 ```
 
-`points` is the two ends of a known distance, each marked in at least two registered photos, in full-resolution pixels of the original photo. Crop and enlarge the photo to read them. The run prints the worst reprojection error; more than about 10 px suggests a misread mark.
+`points` is the two ends of a known distance, each marked in at least two registered photos, in full-resolution pixels of the original photo. Crop and enlarge the photo to read them. The run prints the worst reprojection error; more than about 10 px suggests a misread mark. Use two references and at least three photos: on the prism, single photo pairs disagreed by 1.2%, while the two references agreed to 0.03%.
+
+Caliper readings beat the scan. Hold measured dimensions fixed and refit the others. Only change the scale if several readings are off by the same ratio; otherwise the error is local to that part.
 
 ## Constraints
 

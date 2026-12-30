@@ -6,18 +6,20 @@ are across opposite corner facets, the others across opposite wide faces.
 """
 import shapes
 
+# Dimensions marked "measured" were taken by hand. The rest were fitted to the scan
+# with those held fixed.
 DIMENSIONS = {
-    "apex_z": 64.8,
-    "shoulder_z": 20.0,      # top of the vertical band
-    "band_bottom_z": 13.4,
-    "width": 76.5,           # at the band
-    "corner_width": 90.6,
-    "base_width": 52.5,      # at the table
-    "base_corner_width": 62.6,
+    "apex_z": 65.0,          # total height; measured
+    "shoulder_z": 20.0,      # top of the vertical band; measured
+    "band_bottom_z": 13.2,
+    "width": 75.55,          # at the band; measured
+    "corner_width": 90.2,
+    "base_width": 53.0,      # at the table; measured, +/- 0.3
+    "base_corner_width": 62.9,
 }
 
 # Where the model sits in the table frame of the scan.
-PLACEMENT = {"x": 23.47, "y": -117.63, "yaw_deg": 2.1}
+PLACEMENT = {"x": 22.86, "y": -117.49, "yaw_deg": 1.79}
 
 
 def faces(d):
