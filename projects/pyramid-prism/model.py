@@ -10,19 +10,19 @@ import numpy as np
 
 import shapes
 
-# Dimensions marked "measured" were taken by hand. The rest were fitted to the scan
-# with those held fixed.
+# All measured by hand. The scan and photos gave the shape and agree to within about
+# 1 mm, so do not replace these with what "fit" suggests.
 DIMENSIONS = {
-    "apex_z": 65.0,          # total height; measured
-    "shoulder_z": 20.0,      # top of the vertical band; measured
-    "band_bottom_z": 13.2,
-    "width": 75.55,          # at the band; measured
-    "corner_width": 90.2,
-    "base_width": 53.0,      # at the table; measured, +/- 0.3
-    "base_corner_width": 62.9,
+    "apex_z": 65.0,          # total height
+    "shoulder_z": 20.0,      # top of the vertical band
+    "band_bottom_z": 12.5,   # band is 7.5 tall, +/- 0.1
+    "width": 75.55,          # at the band
+    "corner_width": 89.9,    # +/- 0.03
+    "base_width": 53.0,      # at the table, +/- 0.3
+    "base_corner_width": 62.0,
     # Peaks under the band, one per wide side.
-    "peak_width": 68.0,      # across opposite peaks; measured, +/- 0.1
-    "peak_to_band": 10.0,    # to the middle of the band's lower edge; measured
+    "peak_width": 68.0,      # across opposite peaks, +/- 0.1
+    "peak_to_band": 10.0,    # to the middle of the band's lower edge
 }
 
 # Where the model sits in the table frame of the scan.
