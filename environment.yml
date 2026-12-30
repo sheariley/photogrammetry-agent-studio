@@ -1,0 +1,19 @@
+name: photogrammetry
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  # Dense stereo needs a CUDA build. Builds before 4.2 can omit libfaiss and fail to start.
+  - colmap=4.2.1=cuda_129*
+  - pymeshlab
+  - trimesh
+  - cadquery
+  - numpy
+  - shapely              # trimesh needs this to slice meshes
+  - scipy
+  - networkx
+  - lxml                 # 3MF export
+  - pillow
+  - matplotlib-base
+  - pytest

@@ -1,0 +1,7 @@
+# Photos and generated files stay out; the hand-made files of each project go in.
+projects/*/*
+!projects/*/model.py
+!projects/*/project.json
+__pycache__/
+.pytest_cache/
+.remember/
