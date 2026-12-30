@@ -27,7 +27,7 @@ DEFAULTS = {
     # 2000 and 5 give finer detail but take several times longer.
     "dense_image_size": 1000,
     "dense_window_radius": 9,
-    # Known real-world distances; see CLAUDE.md. Empty means unscaled output.
+    # Known real-world distances; see AGENTS.md. Empty means unscaled output.
     "scale_references": [],
     # Points closer to the table than this fraction of the scene are dropped.
     "table_margin": 0.004,
