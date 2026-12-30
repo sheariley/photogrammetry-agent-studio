@@ -71,3 +71,7 @@ python -m pytest tests
 ```
 
 They use synthetic data, so they need neither a GPU nor photos.
+
+## License
+
+[MIT](LICENSE)
